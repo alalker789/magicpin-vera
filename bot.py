@@ -9,6 +9,15 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Vera Merchant AI", version="1.0.0")
+@app.get("/")
+async def root():
+    return {
+        "service": "Vera Merchant AI",
+        "status": "running",
+        "message": "Vera API is live and ready!",
+        "docs": "/docs",
+        "health": "/v1/healthz"
+    }
 STARTED = time.time()
 contexts: dict[tuple[str, str], dict[str, Any]] = {}
 conversations: dict[str, dict[str, Any]] = {}
